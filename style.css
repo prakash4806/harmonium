@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 1100px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #f5d6a0;
+    text-shadow: 0 2px 10px rgba(245, 214, 160, 0.3);
+    margin-bottom: 4px;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+kbd {
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 0.8rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group label {
+    font-size: 0.85rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 120px;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #f5d6a0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.bellows-bar {
+    width: 120px;
+    height: 12px;
+    background: #333;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bellows-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #c0392b, #e74c3c);
+    border-radius: 6px;
+    transition: width 0.15s ease;
+}
+
+.bellows-fill.active {
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+}
+
+/* Harmonium body */
+.harmonium-body {
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(180deg, #3e2723, #4e342e, #3e2723);
+    border-radius: 12px;
+    border: 3px solid #5d4037;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.05);
+    overflow: hidden;
+    min-height: 220px;
+}
+
+/* Bellows */
+.bellows-section {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #2c1810;
+    border-right: 3px solid #5d4037;
+    padding: 10px 8px;
+    gap: 2px;
+    transition: width 0.2s ease;
+}
+
+.bellows-section.compressed {
+    width: 60px;
+}
+
+.bellows-fold {
+    height: 100%;
+    background: linear-gradient(90deg, #8d6e63, #6d4c41, #8d6e63);
+    border-radius: 2px;
+    border: 1px solid #4e342e;
+    transition: transform 0.2s ease;
+}
+
+.bellows-section.compressed .bellows-fold {
+    transform: scaleX(0.6);
+}
+
+/* Keyboard */
+.keyboard-section {
+    flex: 1;
+    padding: 20px 15px 25px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.keyboard {
+    position: relative;
+    display: flex;
+    height: 170px;
+    user-select: none;
+}
+
+/* White keys */
+.key {
+    position: relative;
+    width: 52px;
+    height: 170px;
+    background: linear-gradient(180deg, #f8f8f0, #e8e5d8);
+    border: 1px solid #bbb;
+    border-radius: 0 0 5px 5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+    transition: background 0.06s, box-shadow 0.06s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 -2px 3px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+.key:hover {
+    background: linear-gradient(180deg, #fffff0, #f0ede0);
+}
+
+.key.active {
+    background: linear-gradient(180deg, #e0ddd0, #d0cdc0);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.3), inset 0 1px 3px rgba(0,0,0,0.15);
+    transform: translateY(2px);
+}
+
+.key .note-label {
+    font-size: 0.7rem;
+    color: #888;
+    font-weight: bold;
+}
+
+.key .key-label {
+    font-size: 0.65rem;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+/* Black keys */
+.key.black {
+    position: absolute;
+    width: 34px;
+    height: 110px;
+    background: linear-gradient(180deg, #333, #1a1a1a);
+    border: 1px solid #000;
+    border-radius: 0 0 4px 4px;
+    z-index: 2;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.key.black:hover {
+    background: linear-gradient(180deg, #444, #222);
+}
+
+.key.black.active {
+    background: linear-gradient(180deg, #222, #111);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 3px rgba(0,0,0,0.4);
+    transform: translateY(2px);
+}
+
+.key.black .note-label {
+    color: #ccc;
+}
+
+.key.black .key-label {
+    color: #999;
+}
+
+/* Key map hint */
+.key-map-hint {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.key-map-hint strong {
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .keyboard-section {
+        overflow-x: auto;
+    }
+    .key {
+        width: 44px;
+    }
+    .key.black {
+        width: 28px;
+    }
+}

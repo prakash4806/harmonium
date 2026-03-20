@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Harmonium</h1>
+        <p class="subtitle">Press keyboard keys to play &middot; Use the bellows (hold <kbd>Space</kbd>) for air</p>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Volume</label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+            </div>
+            <div class="control-group">
+                <label>Reverb</label>
+                <input type="range" id="reverb" min="0" max="1" step="0.01" value="0.3">
+            </div>
+            <div class="control-group bellows-indicator">
+                <label>Bellows</label>
+                <div class="bellows-bar">
+                    <div class="bellows-fill" id="bellowsFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="harmonium-body">
+            <div class="bellows-section" id="bellowsSection">
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+                <div class="bellows-fold"></div>
+            </div>
+            <div class="keyboard-section">
+                <div class="keyboard" id="keyboard"></div>
+            </div>
+        </div>
+
+        <div class="key-map-hint">
+            <strong>Key mapping:</strong>
+            <span>A-L = white keys (Sa Re Ga Ma Pa Dha Ni Sa' Re') &middot; W E T Y U O P = black keys</span>
+        </div>
+    </div>
+
+    <script src="harmonium.js"></script>
+</body>
+</html>
